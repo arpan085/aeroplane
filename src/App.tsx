@@ -6,6 +6,7 @@ import './journey.css'
 import './force-peek.css'
 import './motion.css'
 import './real-world.css'
+import './hero-photo.css'
 
 type Part = { id: string; name: string; description: string; detail: string; fact: string }
 
@@ -42,7 +43,7 @@ const airplaneLayers = [
 ]
 
 const realPhotos = [
-  { src: '/photos/airplane-flight.jpg', title: 'A real airplane in flight', note: 'Look at the wing: it is meeting moving air.', source: 'Wikimedia Commons / NARA', href: 'https://commons.wikimedia.org/wiki/File:Airplanes_-_Flight_-_Airplane_in_flight_-_NARA_-_17338908.jpg' },
+  { src: '/photos/airplane-real.jpg', title: 'A real airplane in flight', note: 'Look at the wing: it is meeting moving air.', source: 'Wikimedia Commons / Sergey Kustov', href: 'https://commons.wikimedia.org/wiki/File:Aeroflot_Airbus_A330_Kustov.jpg' },
   { src: '/photos/airplane-engine.jpg', title: 'A real airplane engine', note: 'The engine sends air backward to make a forward push.', source: 'Wikimedia Commons / NARA', href: 'https://commons.wikimedia.org/wiki/File:AIRPLANE_IN_MOTION_-_ENGINE_-_NARA_-_17441467.jpg' },
   { src: '/photos/airplane-wing.jpg', title: 'A real airplane wing', note: 'A wing is a carefully shaped surface, not just a flat board.', source: 'Wikimedia Commons / NARA', href: 'https://commons.wikimedia.org/wiki/File:111-SC-466_-_Airplane_production_-_Applying_"dope"_to_a_finished_airplane_wing_-_NARA_-_55162261.jpg' },
 ]
@@ -104,7 +105,7 @@ function App() {
 
       <section className="hero-section" id="top">
         <div className="hero-copy"><p className="eyebrow">A visual field guide to flight <span>01 / 08</span></p><h1>How does an<br /><em>airplane</em> fly?</h1><p className="hero-lede">An airplane moves air. The air pushes back. That is the big idea behind flight.</p><div className="hero-actions"><a className="primary-action" href="#explore">Explore the aircraft <span>↘</span></a><a className="text-action" href="#forces">See the four pushes <span>↓</span></a></div></div>
-        <div className="hero-visual"><div className="radar-grid" /><div className="hero-tag tag-one"><b>01</b> AIR MOVES</div><div className="hero-tag tag-two"><b>02</b> WING PUSHES</div><div className="hero-orbit" /><Airplane selected={selectedPart} onSelect={setSelectedPart} /><div className="force-peek"><span>↑ LIFT</span><span>↓ WEIGHT</span><span>→ THRUST</span><span>← DRAG</span></div><button className="tap-airplane" onClick={() => { setStoryStep(0); setStoryOpen(true) }}><span className="tap-dot" />Tap the airplane <b>↗</b></button><div className="hero-caption"><span>FLIGHT IS A BALANCE</span><span>WING / ENGINE / SYSTEMS</span></div></div>
+        <div className="hero-visual"><div className="radar-grid" /><div className="hero-tag tag-one"><b>01</b> AIR MOVES</div><div className="hero-tag tag-two"><b>02</b> WING PUSHES</div><div className="hero-orbit" /><button className="hero-real-airplane" onClick={() => { setStoryStep(0); setStoryOpen(true) }} aria-label="Open the airplane flight story"><img src="/photos/airplane-real.jpg" alt="Real passenger airplane flying above clouds" /><span>REAL AIRCRAFT / TAP TO OPEN</span></button><div className="force-peek"><span>↑ LIFT</span><span>↓ WEIGHT</span><span>→ THRUST</span><span>← DRAG</span></div><button className="tap-airplane" onClick={() => { setStoryStep(0); setStoryOpen(true) }}><span className="tap-dot" />Tap the airplane <b>↗</b></button><div className="hero-caption"><span>FLIGHT IS A BALANCE</span><span>WING / ENGINE / SYSTEMS</span></div></div>
       </section>
 
       {storyOpen && <div className="story-backdrop" role="presentation" onClick={() => setStoryOpen(false)}><section className={`story-modal story-${flightStory[storyStep].visual}`} role="dialog" aria-modal="true" aria-labelledby="story-title" onClick={(event) => event.stopPropagation()}><button className="story-close" aria-label="Close flight story" onClick={() => setStoryOpen(false)}>×</button><div className="story-visual" aria-hidden="true"><div className="story-plane">✦</div><div className="story-arrow arrow-a">↑</div><div className="story-arrow arrow-b">→</div><div className="story-arrow arrow-c">↓</div><div className="story-particles" /></div><div className="story-copy"><span className="story-step">{String(storyStep + 1).padStart(2, '0')} / 04 · {flightStory[storyStep].label}</span><h2 id="story-title">{flightStory[storyStep].title}</h2><p>{flightStory[storyStep].text}</p><div className="story-progress">{flightStory.map((item, index) => <button key={item.label} aria-label={`Go to story step ${index + 1}`} className={storyStep === index ? 'active' : ''} onClick={() => setStoryStep(index)} />)}</div><button className="story-next" onClick={() => storyStep === flightStory.length - 1 ? (setStoryOpen(false), document.querySelector('#explore')?.scrollIntoView({ behavior: 'smooth' })) : setStoryStep(storyStep + 1)}>{storyStep === flightStory.length - 1 ? 'Explore all the parts ↘' : 'Next idea →'}</button></div></section></div>}
