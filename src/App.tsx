@@ -5,6 +5,7 @@ import './sandbox.css'
 import './journey.css'
 import './force-peek.css'
 import './motion.css'
+import './real-world.css'
 
 type Part = { id: string; name: string; description: string; detail: string; fact: string }
 
@@ -38,6 +39,12 @@ const airplaneLayers = [
   { id: 'engine', label: 'Engine', text: 'The engine pushes air backward and makes thrust.', color: '#f1b45d' },
   { id: 'cabin', label: 'People + cargo', text: 'The body carries people, bags, and useful things.', color: '#d9a7cf' },
   { id: 'systems', label: 'Hidden systems', text: 'Fuel, electricity, air, and hydraulics help everything work.', color: '#76c6bd' },
+]
+
+const realPhotos = [
+  { src: '/photos/airplane-flight.jpg', title: 'A real airplane in flight', note: 'Look at the wing: it is meeting moving air.', source: 'Wikimedia Commons / NARA', href: 'https://commons.wikimedia.org/wiki/File:Airplanes_-_Flight_-_Airplane_in_flight_-_NARA_-_17338908.jpg' },
+  { src: '/photos/airplane-engine.jpg', title: 'A real airplane engine', note: 'The engine sends air backward to make a forward push.', source: 'Wikimedia Commons / NARA', href: 'https://commons.wikimedia.org/wiki/File:AIRPLANE_IN_MOTION_-_ENGINE_-_NARA_-_17441467.jpg' },
+  { src: '/photos/airplane-wing.jpg', title: 'A real airplane wing', note: 'A wing is a carefully shaped surface, not just a flat board.', source: 'Wikimedia Commons / NARA', href: 'https://commons.wikimedia.org/wiki/File:111-SC-466_-_Airplane_production_-_Applying_"dope"_to_a_finished_airplane_wing_-_NARA_-_55162261.jpg' },
 ]
 
 function Airplane({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
@@ -103,6 +110,8 @@ function App() {
       {storyOpen && <div className="story-backdrop" role="presentation" onClick={() => setStoryOpen(false)}><section className={`story-modal story-${flightStory[storyStep].visual}`} role="dialog" aria-modal="true" aria-labelledby="story-title" onClick={(event) => event.stopPropagation()}><button className="story-close" aria-label="Close flight story" onClick={() => setStoryOpen(false)}>×</button><div className="story-visual" aria-hidden="true"><div className="story-plane">✦</div><div className="story-arrow arrow-a">↑</div><div className="story-arrow arrow-b">→</div><div className="story-arrow arrow-c">↓</div><div className="story-particles" /></div><div className="story-copy"><span className="story-step">{String(storyStep + 1).padStart(2, '0')} / 04 · {flightStory[storyStep].label}</span><h2 id="story-title">{flightStory[storyStep].title}</h2><p>{flightStory[storyStep].text}</p><div className="story-progress">{flightStory.map((item, index) => <button key={item.label} aria-label={`Go to story step ${index + 1}`} className={storyStep === index ? 'active' : ''} onClick={() => setStoryStep(index)} />)}</div><button className="story-next" onClick={() => storyStep === flightStory.length - 1 ? (setStoryOpen(false), document.querySelector('#explore')?.scrollIntoView({ behavior: 'smooth' })) : setStoryStep(storyStep + 1)}>{storyStep === flightStory.length - 1 ? 'Explore all the parts ↘' : 'Next idea →'}</button></div></section></div>}
 
       <section className="intro-strip"><div className="section-number">00<span>/</span></div><div><p className="eyebrow">The short answer</p><p className="intro-answer">Air pushes the wing. The wing pushes back. <strong>Up we go.</strong></p></div><div className="intro-note">Simple words first. Tap, watch, and then look closer. Numbers marked illustrative are learning models, not real aircraft data.</div></section>
+
+      <section className="real-world section-pad"><div className="section-heading split"><div><p className="eyebrow">00.5 / See the real thing</p><h2>Same ideas.<br /><em>Real machines.</em></h2></div><p>Our drawings teach the idea. These archival photographs show that the same ideas live on real aircraft.</p></div><div className="photo-grid">{realPhotos.map((photo) => <figure className="photo-card" key={photo.src}><img src={photo.src} alt={photo.title} loading="lazy" /><figcaption><strong>{photo.title}</strong><span>{photo.note}</span><a href={photo.href} target="_blank" rel="noreferrer">{photo.source} / view credit ↗</a></figcaption></figure>)}</div><p className="photo-credit">Images are archival NARA material accessed through Wikimedia Commons. The image credit links open the original file pages and license information.</p></section>
 
       <section className="explore-section section-pad" id="explore"><div className="section-heading"><p className="eyebrow">01 / The machine</p><h2>Meet the aircraft.</h2><p>Every part has a job. Tap a part. See it light up. Then ask why.</p></div><div className="explore-grid"><div className="aircraft-panel"><Airplane selected={selectedPart} onSelect={setSelectedPart} /><div className="component-rail">{parts.map((item) => <button key={item.id} className={selectedPart === item.id ? 'active' : ''} onClick={() => setSelectedPart(item.id)}>{item.name}<span>↗</span></button>)}</div></div><article className="detail-panel"><span className="detail-index">COMPONENT / 0{parts.findIndex((item) => item.id === selectedPart) + 1}</span><h3>{part.name}</h3><p className="detail-lede">{part.description}</p><div className="detail-rule" /><p>{part.detail}</p><div className="fact"><span>FIELD NOTE</span><p>{part.fact}</p></div></article></div></section>
 
