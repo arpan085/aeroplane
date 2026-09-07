@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root { font-family: 'Manrope', sans-serif; color: #dce9e3; background: #071b26; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+.sources-section{padding:110px 8vw;background:#0a2730;color:#dce9e3}.sources-section h2{margin-bottom:36px;color:#e8f0e9;font:500 clamp(42px,6vw,74px)/1 'Space Grotesk',sans-serif;letter-spacing:-.06em}.source-list{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid rgba(197,224,213,.18)}.source-list a{padding:22px 18px;border-right:1px solid rgba(197,224,213,.18);color:#e8f0e9;text-decoration:none;font:12px 'DM Mono',monospace}.source-list a:last-child{border-right:0}.source-list span{float:right;color:#f1b45d}.source-note{max-width:620px;margin:28px 0 0;color:#a7bdb6;font:12px/1.7 'DM Mono',monospace}@media(max-width:850px){.source-list{grid-template-columns:1fr}.source-list a{border-right:0;border-bottom:1px solid rgba(197,224,213,.18)}.source-list a:last-child{border-bottom:0}}
